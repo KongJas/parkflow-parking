@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智慧停車場 | 模擬管理系統</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/main.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand"><span class="brand-icon">P</span><div><strong>ParkFlow</strong><small>智慧停車場模擬系統</small></div></div><div class="topright"><span class="pill live"><span class="dot"></span> 系統運作中</span><span id="clock"></span></div></header>
+  <main>
+    <div class="intro"><div><div class="eyebrow">PARKING MANAGEMENT</div><h1>停車場控制中心</h1><p>模擬車輛進出、停車費計算與資料管理</p></div><button class="outline" id="manageOpen">▤ &nbsp;資料管理</button></div>
+    <div class="stats"><div class="stat"><span>車位總數</span><strong id="capacity">--</strong><small>個停車位</small></div><div class="stat"><span>目前使用</span><strong id="occupied">--</strong><small>輛車停放中</small></div><div class="stat"><span>剩餘車位</span><strong id="available">--</strong><small id="spaceText">載入中...</small></div><div class="stat price"><span>停車費率</span><strong>NT$ 90 <em>/ hr</em></strong><small>每小時四捨五入計費，最低 1 小時</small></div></div>
+    <section id="entryView" class="view active"><div class="section-heading"><div><h2>車輛進出管理</h2><p>在下方選擇車輛離場或入場</p></div><span class="hint">即時資料同步</span></div>
+      <div class="lanes">
+        <article class="lane"><div class="lane-head"><div class="circle red">↗</div><div><h3>車輛離場</h3><p>EXIT · 出場車道</p></div><span class="lane-chip redchip">離場</span></div><div class="lane-content"><div class="lane-illustration"><div class="road"><div class="car">▰</div><div class="roadlines"></div></div></div><label for="exitPlate">車牌號碼</label><input id="exitPlate" placeholder="例：ABC-1234" autocomplete="off" maxlength="12"><p class="fieldhelp">離場前必須完成繳費</p><button class="btn danger" id="exitBtn">確認車輛離場 <span>→</span></button><button class="textbtn" id="goPayFromExit">尚未繳費？前往繳費 →</button></div></article>
+        <article class="lane"><div class="lane-head"><div class="circle green">↘</div><div><h3>車輛入場</h3><p>ENTRY · 入場車道</p></div><span class="lane-chip greenchip">入場</span></div><div class="lane-content"><div class="upload" id="uploadArea"><div class="uploadicon">▧</div><strong>上傳車牌照片</strong><span>選擇圖片以辨識車牌，或在下方手動輸入</span><label class="uploadbutton" for="photo">選擇圖片</label><input type="file" id="photo" accept="image/*" hidden><img id="preview" alt="車牌圖片預覽" hidden><div id="ocrStatus" class="ocrstatus"></div></div><div class="labelrow"><label for="entryPlate">車牌號碼</label><small>支援手動修改辨識結果</small></div><input id="entryPlate" placeholder="例：ABC-1234" autocomplete="off" maxlength="12"><button class="btn success" id="entryBtn">確認車輛入場 <span>→</span></button></div></article>
+      </div>
+    </section>
+    <section id="paymentView" class="view"><div class="section-heading"><div><h2>停車費繳費</h2><p>輸入車牌查詢費用並完成模擬付款</p></div></div><div class="payment-card"><div class="pay-hero"><span>PAYMENT TERMINAL</span><strong>快速繳費</strong><p>每小時 NT$90，停車時間四捨五入至整數小時</p></div><div class="payment-main"><label for="payPlate">欲查詢的車牌號碼</label><div class="lookup"><input id="payPlate" placeholder="輸入車牌號碼" autocomplete="off" maxlength="12"><button class="btn primary" id="lookupBtn">查詢費用</button></div><div id="payResult" hidden><div class="receipt"><div><span>車牌號碼</span><strong id="receiptPlate"></strong></div><div><span>入場時間</span><strong id="receiptTime"></strong></div><div><span>計費時數</span><strong id="receiptHours"></strong></div><div class="total"><span>應繳金額</span><strong id="receiptAmount"></strong></div></div><p id="paidNote" class="paid-note" hidden>✓ 此車輛已完成繳費，可直接離場。</p><button class="btn success" id="payBtn">完成付款</button></div></div></div></section>
+    <section id="adminView" class="view"><div class="section-heading"><div><h2>停車資料管理</h2><p>以下資料即時讀取自 parking.json</p></div><button class="outline" id="refreshBtn">↻ 重新整理</button></div><div class="tablecard"><div class="tabletop"><strong>進出場歷史紀錄</strong><span id="recordCount"></span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>車牌號碼</th><th>入場時間</th><th>繳費狀態</th><th>計費時數</th><th>額外時數</th><th>增加計費時數</th><th>應付金額</th><th>繳費時間</th><th>離場時間</th></tr></thead><tbody id="recordBody"></tbody></table></div></div></section>
+    <nav class="bottomnav"><button class="navitem selected" data-page="entryView">▥ <span>進出場</span></button><button class="navitem" data-page="paymentView">▣ <span>停車繳費</span></button><button class="navitem" data-page="adminView">▤ <span>資料管理</span></button></nav>
+  </main><footer>© ParkFlow · Parking Simulator <span>僅供教學與模擬使用</span></footer>
+</div><div id="toast" role="status" aria-live="polite"></div>
+</body></html>
